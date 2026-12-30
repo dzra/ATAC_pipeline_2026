@@ -93,8 +93,8 @@ Normal runs leave the installed packages unchanged. Before processing reads, the
 | Setting | Paired reads retained |
 | --- | --- |
 | Default or `--mapq 0` | All concordant pairs on retained chromosomes. Bowtie2 reports one placement per pair, including multimappers. |
-| `--mapq 1` | Both mates must have MAPQ â‰¥ 1. Some tied alignments can still pass. |
-| `--unique-only` | Both mates must have MAPQ â‰¥ 1. The best paired score must exceed the runner-up if Bowtie2 found one. |
+| `--mapq 1` | Both mates must have MAPQ >= 1. Some tied alignments can still pass. |
+| `--unique-only` | Both mates must have MAPQ >= 1. The best paired score must exceed the runner-up if Bowtie2 found one. |
 
 Use `--unique-only` for a single best placement among those found by Bowtie2. It compares Bowtie2's `ZP` and `Zp` pair scores. An inferior second hit can pass. Bowtie2's search is heuristic, so additional placements may go undetected. The default keeps a reported placement on a retained chromosome even when an alternative exists. If the reported placement is on an excluded contig, the pair is discarded without reassignment.
 
@@ -130,7 +130,7 @@ Paths are relative to `-o`. Replace `SAMPLE` with the name given to `-i`.
 | `trimmed_fastq/SAMPLE/` | Trimmed paired reads, trimming reports and FastQC HTML |
 | `bam/SAMPLE.bam`, `bam/SAMPLE.bam.bai` | Coordinate-sorted filtered pairs and index |
 | `macs3_out/SAMPLE_peaks.narrowPeak`, `macs3_out/SAMPLE_summits.bed` | Original MACS3 calls and one-base summits |
-| `macs3_out/SAMPLE_peaks_FDR.bed` | Retained calls with chromosome, start, end and âˆ’log10(q). Multiple summits can share a span. |
+| `macs3_out/SAMPLE_peaks_FDR.bed` | Retained calls with chromosome, start, end and -log10(q). Multiple summits can share a span. |
 | `macs3_out/SAMPLE_summits_pm75.bed` | Summit windows passed to HOMER |
 | `bw/SAMPLE_CPM.bw` | Normalized coverage |
 | `homer/SAMPLE/knownResults.html`, `homer/SAMPLE/homerResults.html` | Known and de novo motif reports. Keep the supporting subdirectories alongside these HTML files. |
@@ -148,7 +148,7 @@ The test builds a small artificial reference, paired reads and an unsorted BED w
 
 ## Method references
 
-[Required Bowtie2 inputs and alignment reporting](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) Â· [MACS3 peak calling](https://macs3-project.github.io/MACS/docs/callpeak) Â· [Effective genome size](https://deeptools.readthedocs.io/en/latest/content/feature/effectiveGenomeSize.html) Â· [HOMER motif analysis](https://homer.ucsd.edu/homer/ngs/peakMotifs.html)
+[Required Bowtie2 inputs and alignment reporting](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) · [MACS3 peak calling](https://macs3-project.github.io/MACS/docs/callpeak) · [Effective genome size](https://deeptools.readthedocs.io/en/latest/content/feature/effectiveGenomeSize.html) · [HOMER motif analysis](https://homer.ucsd.edu/homer/ngs/peakMotifs.html)
 
 Example results:
 
