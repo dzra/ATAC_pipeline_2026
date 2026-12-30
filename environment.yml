@@ -1,0 +1,19 @@
+name: atac-seq
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  # HOMER 5.1 report generation fails with Perl 5.44.
+  - perl=5.32.1
+  - trim-galore=0.6.10
+  - cutadapt=5.2
+  - fastqc=0.13.0
+  - bowtie2=2.5.5
+  - samtools=1.25
+  - picard=3.5.0
+  - bedtools=2.31.1
+  - macs3=3.0.4
+  - deeptools=3.5.6
+  - homer=5.1
