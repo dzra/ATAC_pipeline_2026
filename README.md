@@ -40,15 +40,15 @@ One run accepts one FASTQ per mate. You can give exact filenames or quote a wild
 The launcher sets the resources and calls the pipeline. Submit from this directory or set `ATAC_DIR` to its absolute path. The bundled launcher is a generic template. Add your partition and adjust the resources for your cluster. Outside BioHPC, activate the environment before submission and ensure your cluster exports it to jobs.
 
 ```bash
-sbatch launch_atac_slurm.sh --check
-sbatch launch_atac_slurm.sh \
+sbatch launch_atac_biohpc.sh --check
+sbatch launch_atac_biohpc.sh \
   --r1 reads/ATAC_rep1_R1.fastq.gz \
   --r2 reads/ATAC_rep1_R2.fastq.gz \
   --sample ATAC_rep1 --outdir results \
   --index index/reference --fasta reference.fa
 ```
 
-To keep sample settings in a launcher, replace its last line with the following command. Keep the final `"$@"` so that `sbatch launch_atac_slurm.sh --resume` and `sbatch launch_atac_slurm.sh --check` work without retyping the inputs.
+To keep sample settings in a launcher, replace its last line with the following command. Keep the final `"$@"` so that `sbatch launch_atac_biohpc.sh --resume` and `sbatch launch_atac_biohpc.sh --check` work without retyping the inputs.
 
 ```bash
 sample=ATAC_rep1
@@ -82,9 +82,9 @@ The main script handles activation, setup and repairs. It detects the shared Con
 
 The following commands use the generic launcher. If your account needs a partition, add `--partition=super` or the appropriate partition before the script name.
 
-- If the environment already exists, submit `sbatch launch_atac_slurm.sh --check`. Check the log for `bamCoverage 3.5.6` and `Tool check passed.`
-- For an initial installation, keep `environment.yml` beside `atac_seq.sh`. Submit `sbatch launch_atac_slurm.sh --setup` once, wait for completion and run the check.
-- If the check reports `No module named 'deeptools'`, submit `sbatch launch_atac_slurm.sh --repair-deeptools` when no other jobs are using that environment. This explicitly reinstalls deepTools 3.5.6 and asks Conda to freeze installed dependencies. Wait for completion and repeat the check.
+- If the environment already exists, submit `sbatch launch_atac_biohpc.sh --check`. Check the log for `bamCoverage 3.5.6` and `Tool check passed.`
+- For an initial installation, keep `environment.yml` beside `atac_seq.sh`. Submit `sbatch launch_atac_biohpc.sh --setup` once, wait for completion and run the check.
+- If the check reports `No module named 'deeptools'`, submit `sbatch launch_atac_biohpc.sh --repair-deeptools` when no other jobs are using that environment. This explicitly reinstalls deepTools 3.5.6 and asks Conda to freeze installed dependencies. Wait for completion and repeat the check.
 
 Normal runs leave the installed packages unchanged. Before processing reads, the main script verifies the required tools and starts deepTools with the environment's Python. This avoids stale user executables in `~/.local/bin`. Use `bash atac_seq.sh --help` to see the options without loading Conda.
 
