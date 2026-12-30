@@ -149,3 +149,13 @@ The test builds a small artificial reference, paired reads and an unsorted BED w
 ## Method references
 
 [Required Bowtie2 inputs and alignment reporting](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml) Â· [MACS3 peak calling](https://macs3-project.github.io/MACS/docs/callpeak) Â· [Effective genome size](https://deeptools.readthedocs.io/en/latest/content/feature/effectiveGenomeSize.html) Â· [HOMER motif analysis](https://homer.ucsd.edu/homer/ngs/peakMotifs.html)
+
+Example results:
+
+<img width="2535" height="829" alt="image" src="https://github.com/user-attachments/assets/453c4b5a-ddea-4ecf-a006-ab7585c8d5b7" />
+
+<img width="2539" height="832" alt="image" src="https://github.com/user-attachments/assets/e154c541-afdb-4419-8a25-74be11209c94" />
+
+<img width="2158" height="1215" alt="image" src="https://github.com/user-attachments/assets/2a713070-099f-4556-8ac5-f6d1aa3f9a12" />
+
+<img width="2158" height="1210" alt="image" src="https://github.com/user-attachments/assets/b2a1cabb-4ba8-40c5-b2ce-7d8b7c1524b9" />
